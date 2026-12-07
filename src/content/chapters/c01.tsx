@@ -30,18 +30,20 @@ function Body(): JSX.Element {
           <strong>Prefill-priority</strong> (the baseline, the original vLLM
           scheduler) runs a waiting prompt as soon as it can, whole, in a pass
           of its own. Every decoding request waits for that pass: in the
-          animation the longest gap between two tokens of a request (ITL p99) is{" "}
+          animation the longest gap between two tokens of a request (inter-token
+          latency, ITL, at p99, the value nearly all gaps stay under) is{" "}
           <V of={m("prefill-priority", "itl_p99")} fmt="ms" />.{" "}
           <strong>Decode-priority</strong> admits new prompts only when the
           running batch has drained, so the tokens flow evenly (ITL p99{" "}
           <V of={m("decode-priority", "itl_p99")} fmt="ms" />) and the newcomers
-          wait instead: their median time to first token is{" "}
+          wait instead: their median time to first token (TTFT; p50 is the
+          median, p99 the 99th percentile) is{" "}
           <V of={m("decode-priority", "ttft_p50")} fmt="ms" />, against{" "}
           <V of={m("prefill-priority", "ttft_p50")} fmt="ms" />.{" "}
           <strong>Chunked prefill</strong> (<Cite k="sarathi" />) cuts each
           prompt into pieces that fit what is left of the step&apos;s token
-          budget τ after every decode row has its token: with the smallest
-          budget ITL p99 falls to{" "}
+          budget τ (the most tokens one step may process) after every decode row
+          has its token: with the smallest budget ITL p99 falls to{" "}
           <V of={m("chunked-256", "itl_p99")} fmt="ms" /> while TTFT p99 stays
           close to prefill-priority&apos;s (
           <V of={m("chunked-256", "ttft_p99")} fmt="ms" /> against{" "}
@@ -87,7 +89,8 @@ function Body(): JSX.Element {
           baseline="prefill-priority"
           caption={
             <>
-              Recorded in results.md section 19: Mistral-7B on one A100,
+              Recorded in results.md section 19: TPOT is time per output token
+              and J/token joules per token; Mistral-7B on one A100,
               ShareGPT-like lengths, at a fixed load. ✓ / ✗: better or worse
               than prefill-priority.
             </>
@@ -97,13 +100,14 @@ function Body(): JSX.Element {
       <Sec id="workloads" title="Which workloads it helps">
         <p>
           In the sweep (Llama-3-70B, eight H100s, at each configuration&apos;s
-          own capacity under its workload&apos;s SLOs) a 512-token budget raises
-          goodput per GPU by{" "}
+          own capacity under its workload&apos;s SLOs, the latency targets
+          requests must meet) a 512-token budget raises goodput (requests per
+          second that meet their SLOs) per GPU by{" "}
           <V
             of={e("long-rag", "chunked-512", "goodput_req_s_per_gpu")}
             fmt="signed"
           />{" "}
-          on long-context RAG,{" "}
+          on long-context RAG (retrieval-augmented generation),{" "}
           <V
             of={e("voice", "chunked-512", "goodput_req_s_per_gpu")}
             fmt="signed"

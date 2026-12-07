@@ -5,6 +5,9 @@
  * widget sets `data-hl="<key>"` on the panel; see globals.css), and hovering
  * a term highlights the matching part of the picture.
  *
+ * The label is also printed under the equation, so every symbol is defined
+ * on the page.
+ *
  * Server Component: no KaTeX JavaScript reaches the browser.
  */
 import katex from "katex";
@@ -32,11 +35,16 @@ export function Eq({
       '<span class="katex-display" tabindex="0">',
     );
   return (
-    <div
-      role="math"
-      aria-label={label}
-      className="eq"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <>
+      <div
+        role="math"
+        aria-label={label}
+        className="eq"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <p className="eq-key pb-1 text-xs text-neutral-600 dark:text-neutral-400">
+        {label}
+      </p>
+    </>
   );
 }

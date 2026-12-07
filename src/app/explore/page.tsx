@@ -2,6 +2,7 @@
  * /explore: the Pareto explorer. Server Component: hands the client widget
  * a slim view of the vendored sweep.
  */
+import { Terms } from "@/content/Terms";
 import Link from "next/link";
 
 import { ParetoExplorer } from "@/components/interactive/lazy";
@@ -29,6 +30,7 @@ export default function ExplorePage(): JSX.Element {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         Pareto explorer
       </h1>
+      <Terms slug="" />
       <div className="mdx-content mt-4 max-w-3xl text-neutral-700 dark:text-neutral-300">
         <p>
           A configuration is on the front when no other configuration is at

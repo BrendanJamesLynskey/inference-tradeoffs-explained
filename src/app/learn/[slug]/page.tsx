@@ -17,6 +17,7 @@ import { DeltaEq } from "@/components/mdx/equations";
 import { CONTENT } from "@/content/chapters";
 import { LEARN, LearnBlock } from "@/content/learn";
 import { LeverTables } from "@/content/LeverTables";
+import { Terms } from "@/content/Terms";
 import { CHECK_YOURSELF_ID } from "@/components/learn/CheckYourself";
 import { References } from "@/content/ui";
 import { withShare } from "@/lib/share";
@@ -91,6 +92,7 @@ export default function ChapterPage({
           </span>
         </p>
       )}
+      <Terms slug={ch.slug} />
       <Hero />
       <section id="matrix-row" className="mt-12 scroll-mt-6">
         <h2 className="text-xl font-semibold tracking-tight">

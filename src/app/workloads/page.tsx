@@ -4,6 +4,7 @@
  * levers whose effect changes sign against the other workloads. Server
  * Component.
  */
+import { Terms } from "@/content/Terms";
 import Link from "next/link";
 
 import { V } from "@/components/mdx/V";
@@ -27,6 +28,7 @@ export default function WorkloadsIndex(): JSX.Element {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         Workload case studies
       </h1>
+      <Terms slug="" />
       <p className="mt-4 text-neutral-600 dark:text-neutral-300">
         The same levers rank differently for different traffic. Each case study
         gives a workload&apos;s SLOs, the configuration the sweep measured

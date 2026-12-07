@@ -3,6 +3,7 @@
  * sign between workloads (recomputed from the sweep; a unit test checks it
  * against the simulator's results.md section 26). Server Component.
  */
+import { Terms } from "@/content/Terms";
 import { LeverMatrix } from "@/components/interactive/lazy";
 import { DeltaEq } from "@/components/mdx/equations";
 import { MdxTable } from "@/components/ui/MdxTable";
@@ -37,6 +38,7 @@ export default function MatrixPage(): JSX.Element {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         Lever × metric matrix
       </h1>
+      <Terms slug="" />
       <div className="mdx-content mt-4 max-w-3xl text-neutral-700 dark:text-neutral-300">
         <p>
           Each row is one lever, each column one metric, and each cell the

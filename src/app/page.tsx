@@ -1,4 +1,5 @@
 import type { Route } from "next";
+import { Terms } from "@/content/Terms";
 import Link from "next/link";
 
 import { CheckedStrip, StartButton } from "@/components/ui/Landing";
@@ -44,6 +45,7 @@ export default function HomePage(): JSX.Element {
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
         Which lever helps which metric, for which workload
       </h1>
+      <Terms slug="" />
       <div className="mt-6 grid items-start gap-8 md:grid-cols-[1fr_minmax(0,26rem)]">
         <div>
           <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-300">
