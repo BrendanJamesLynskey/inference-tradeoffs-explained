@@ -45,7 +45,6 @@ export default function HomePage(): JSX.Element {
       <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
         Which lever helps which metric, for which workload
       </h1>
-      <Terms slug="" />
       <div className="mt-6 grid items-start gap-8 md:grid-cols-[1fr_minmax(0,26rem)]">
         <div>
           <p className="max-w-2xl text-lg text-neutral-600 dark:text-neutral-300">
@@ -74,6 +73,7 @@ export default function HomePage(): JSX.Element {
         browser) reproduces the recorded TTFT, TPOT and ITL percentiles of the
         Python run exactly.
       </CheckedStrip>
+      <Terms slug="" />
       <section aria-labelledby="learn-heading" className="mt-12">
         <h2 id="learn-heading" className="text-xl font-semibold tracking-tight">
           What you&apos;ll learn
