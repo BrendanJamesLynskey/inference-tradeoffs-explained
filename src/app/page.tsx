@@ -1,4 +1,5 @@
 import type { Route } from "next";
+import { Terms } from "@/content/Terms";
 import Link from "next/link";
 
 import { CheckedStrip, StartButton } from "@/components/ui/Landing";
@@ -72,6 +73,7 @@ export default function HomePage(): JSX.Element {
         browser) reproduces the recorded TTFT, TPOT and ITL percentiles of the
         Python run exactly.
       </CheckedStrip>
+      <Terms slug="" />
       <section aria-labelledby="learn-heading" className="mt-12">
         <h2 id="learn-heading" className="text-xl font-semibold tracking-tight">
           What you&apos;ll learn

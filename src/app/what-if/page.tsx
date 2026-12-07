@@ -4,6 +4,7 @@
  * caveats; the widget loads the recorded workload and runs the vendored
  * engine in a Web Worker.
  */
+import { Terms } from "@/content/Terms";
 import { WhatIf } from "@/components/interactive/lazy";
 import { V } from "@/components/mdx/V";
 import { TimelineEq } from "@/components/mdx/equations";
@@ -26,6 +27,7 @@ export default function WhatIfPage(): JSX.Element {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         Live what-if
       </h1>
+      <Terms slug="what-if" />
       <div className="mdx-content mt-4 max-w-3xl text-neutral-700 dark:text-neutral-300">
         <p>
           Choose a workload, a device and a starting configuration from the

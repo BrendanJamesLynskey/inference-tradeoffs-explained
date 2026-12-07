@@ -20,13 +20,14 @@ function Body(): JSX.Element {
     <>
       <Sec id="mechanism" title="Reserve up front, or hand out blocks">
         <p>
-          A request&apos;s KV cache grows by one token&apos;s keys and values
-          per layer with every token it produces, and nobody knows in advance
-          how long its output will be. <strong>Reserving</strong> (the baseline)
-          books the prompt plus the whole output at admission: the request can
-          never run out, but most of the booking sits empty for most of its life
-          (the hatched cells), and a new request waits until a whole booking
-          fits. In the animation the slowest first token takes{" "}
+          A request&apos;s KV (key-value) cache, the stored keys and values of
+          its tokens, grows by one token&apos;s keys and values per layer with
+          every token it produces, and nobody knows in advance how long its
+          output will be. <strong>Reserving</strong> (the baseline) books the
+          prompt plus the whole output at admission: the request can never run
+          out, but most of the booking sits empty for most of its life (the
+          hatched cells), and a new request waits until a whole booking fits. In
+          the animation the slowest first token takes{" "}
           <V of={m("oracle", "ttft_p99")} fmt="ms" />.
         </p>
         <p>
@@ -37,7 +38,8 @@ function Body(): JSX.Element {
           blocks can run out mid-flight. Then the scheduler preempts the latest
           arrival: it either frees its blocks and recomputes its prompt and
           tokens later (<V of={m("paged", "preemptions")} fmt="int" />{" "}
-          preemptions here), or copies them to host memory over PCIe and back (
+          preemptions here), or copies them to host memory over PCIe (the link
+          between GPU and host) and back (
           <V of={m("paged-swap", "preemptions")} fmt="int" />
           ). Only the last block of each request is partly empty (the light
           cells).
@@ -45,8 +47,8 @@ function Body(): JSX.Element {
       </Sec>
       <Sec id="why" title="Why it matters only where memory binds">
         <p>
-          KV memory is HBM left over after the weights, and HBM is the scarce,
-          fast level of the{" "}
+          KV memory is HBM (the GPU&apos;s high-bandwidth memory) left over
+          after the weights, and HBM is the scarce, fast level of the{" "}
           <A href={kernelsCh("01-memory-hierarchy")}>memory hierarchy</A>. When
           the weights leave little room (OPT-13B on a 40 GB A100, the
           paper&apos;s setting) reservation wastes most of it: results.md
@@ -85,14 +87,16 @@ function Body(): JSX.Element {
         <p>
           The sweep serves Llama-3-70B on four H100s per instance, which leaves
           room for hundreds of thousands of tokens of KV: no workload ever fills
-          it at its reference load. Paged KV changes goodput by{" "}
+          it at its reference load. Paged KV changes goodput (requests per
+          second that meet their latency targets) by{" "}
           <V of={e("chat", "paged", "goodput_req_s_per_gpu")} fmt="signed" /> on
           chat and lowers peak KV use by{" "}
           <V of={e("chat", "paged", "kv_peak_frac")} fmt="signed" />; its one
-          visible effect is offline batch&apos;s ITL p99 (
+          visible effect is offline batch&apos;s inter-token latency (ITL) at
+          p99, the 99th percentile (
           <V of={e("offline-batch", "paged", "itl_p99")} fmt="signed" />
           ), from a saturated run where every request arrives at once; that tail
-          is fragile (an FP8 KV cache moves it by{" "}
+          is fragile (an FP8 (8-bit floating-point) KV cache moves it by{" "}
           <V of={e("offline-batch", "kv-fp8", "itl_p99")} fmt="signed" />
           ), so do not read it as a paging effect. Read the zeros as
           &quot;memory does not bind here&quot;, not &quot;paging does not

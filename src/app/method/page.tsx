@@ -4,6 +4,7 @@
  * illustrative prices, every caveat in full, and the provenance of the
  * vendored files. Server Component; every number from the vendored data.
  */
+import { Terms } from "@/content/Terms";
 import { MdxTable } from "@/components/ui/MdxTable";
 import { V } from "@/components/mdx/V";
 import { fixed } from "@/lib/format";
@@ -61,6 +62,7 @@ export default function MethodPage(): JSX.Element {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         How the sweep was run
       </h1>
+      <Terms slug="" />
       <div className="mdx-content mt-6">
         <p>
           Every number on this site comes from one recorded sweep of{" "}

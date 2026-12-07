@@ -3,6 +3,7 @@
  * checked, how the animations are driven, and the family. Server
  * Component, static.
  */
+import { Terms } from "@/content/Terms";
 import Link from "next/link";
 
 import { V } from "@/components/mdx/V";
@@ -40,6 +41,7 @@ export default function AboutPage(): JSX.Element {
       <h1 className="mt-2 text-3xl font-semibold tracking-tight">
         About this site
       </h1>
+      <Terms slug="" />
       <div className="mdx-content mt-6">
         <p>
           Inference Trade-offs Explained is about the decisions in serving a

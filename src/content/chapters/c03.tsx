@@ -35,13 +35,13 @@ function Body(): JSX.Element {
           private tokens. While a request uses it, it is pinned; afterwards it
           stays only until something needs the room, so the hit rate depends on
           how soon the same prefix comes back (its reuse distance) and how much
-          KV memory is spare.
+          memory for the KV (key-value) cache is spare.
         </p>
       </Sec>
       <Sec id="why" title="Why it saves so much">
         <p>
           Prefill is compute-bound: every prompt token costs its share of the
-          model&apos;s FLOPs (the{" "}
+          model&apos;s FLOPs (floating-point operations) (the{" "}
           <A href={kernelsCh("02-roofline")}>roofline</A>&apos;s right-hand
           side), so a cached token is a token of work not done, not merely a
           faster one. The gain grows with the shared fraction of each prompt:
@@ -55,9 +55,10 @@ function Body(): JSX.Element {
           baseline="0"
           caption={
             <>
-              Recorded in results.md section 21: four shared system prompts of
-              the length shown, Mistral-7B on one A100. Latency at half the
-              cache-off throughput; throughput saturated.
+              Recorded in results.md section 21: TTFT is time to first token and
+              p50 its median; four shared system prompts of the length shown,
+              Mistral-7B on one A100. Latency at half the cache-off throughput;
+              throughput saturated.
             </>
           }
         />
@@ -72,7 +73,8 @@ function Body(): JSX.Element {
       <Sec id="workloads" title="Which workloads it helps">
         <p>
           In the sweep it is the largest single lever wherever prompts share
-          prefixes: goodput per GPU rises{" "}
+          prefixes: goodput (requests per second that meet their latency
+          targets) per GPU rises{" "}
           <V of={e("coding-agent", "goodput_req_s_per_gpu")} fmt="signed" /> on
           the coding agent (a{" "}
           <V of="workload.coding-agent.system_len" fmt="int" />
@@ -81,8 +83,8 @@ function Body(): JSX.Element {
           real-time voice (six turns) and{" "}
           <V of={e("chat", "goodput_req_s_per_gpu")} fmt="signed" /> on chat;
           only <V of={e("long-rag", "goodput_req_s_per_gpu")} fmt="signed" /> on
-          long-context RAG, where the shared system prompt is a small part of
-          each long prompt, and{" "}
+          long-context RAG (retrieval-augmented generation), where the shared
+          system prompt is a small part of each long prompt, and{" "}
           <V of={e("offline-batch", "goodput_req_s_per_gpu")} fmt="signed" /> on
           offline batch, which shares nothing. The cost is memory: peak KV use
           rises <V of={e("chat", "kv_peak_frac")} fmt="signed" /> on chat,

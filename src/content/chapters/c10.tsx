@@ -23,9 +23,10 @@ function Body(): JSX.Element {
         <p>
           A small draft (here an extra layer of the target that shares its
           embedding and output head: a multi-token prediction head,{" "}
-          <Cite k="deepseekv3" />) proposes γ tokens; the target model checks
-          all of them in one forward pass and keeps the run it agrees with, plus
-          one token of its own (<Cite k="leviathan" />
+          <Cite k="deepseekv3" />) proposes γ tokens (the number of drafts per
+          pass); the target model checks all of them in one forward pass and
+          keeps the run it agrees with, plus one token of its own (
+          <Cite k="leviathan" />
           ). If each drafted token is accepted with probability α, a pass yields
           the expected number of tokens in the equation. In the animation, with
           three drafts per pass and α ={" "}
